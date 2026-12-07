@@ -1,11 +1,25 @@
-﻿// Демонстрационные данные лавки и расписания.
+// Ассортимент и цены из прайс-листа Евгении в Telegram.
 const products = [
-  {id:'evening', category:1, name:'Вечерний покой Волги', price:590, image:'evening', taste:'Мягкий', herbs:'Мелисса, ромашка и мята', place:'Луга у Сокольих гор', time:'Июнь, после того как сошла роса', dry:'Теневая сушка при 32 °C'},
-  {id:'hills', category:2, name:'Жигулёвский иммунный', price:650, image:'hills', taste:'Ягодный', herbs:'Шиповник, лист смородины и липа', place:'Окрестности Жигулёвских гор', time:'Июль и сентябрь, сухое утро', dry:'Листья и ягоды сушатся отдельно'},
-  {id:'meadow', category:3, name:'Луговая нежность', price:620, image:'flowers', taste:'Цветочный', herbs:'Душица, иван-чай и лепестки шиповника', place:'Луга у Сокольих гор', time:'Июль, утро на растущей луне', dry:'Теневая сушка при 32 °C'},
-  {id:'forest', category:4, name:'Дыхание хвойного леса', price:680, image:'forest', taste:'Терпкий', herbs:'Иван-чай, чабрец и можжевеловые ягоды', place:'Лесные опушки Самарского края', time:'Август и сентябрь, после полудня', dry:'Теневая сушка с проветриванием'}
+  {id:'single-herbs', category:1, name:'Монотравы', size:'50 г', price:300, image:'catalog-mono', herbs:'Душица, мята, мелисса, календула и другие травы по наличию.'},
+  {id:'flowering-herbs', category:1, name:'Цветы и пряные травы', size:'50 г', price:350, image:'catalog-blooms', herbs:'Липовый цвет, чубушник, белая акация, чабрец или барбарис. Вид уточните при заказе.'},
+  {id:'rosehips', category:1, name:'Шиповник', size:'50 г', price:250, image:'catalog-rosehips', herbs:'Сушёные плоды шиповника.'},
+  {id:'fireweed', category:2, name:'Иван-чай с травами на выбор', size:'50 г', price:350, image:'catalog-fireweed', herbs:'Иван-чай и травы по Вашему вкусу.'},
+  {id:'herbal-blend-50', category:2, name:'Травяной сбор', size:'50 г', price:250, image:'catalog-pouches', herbs:'Состав уточните у Евгении.'},
+  {id:'herbal-blend-200', category:2, name:'Травяной сбор', size:'200 г', price:1000, image:'catalog-pouches', herbs:'Состав уточните у Евгении.'},
+  {id:'special-blend-whole', category:2, name:'Сбор «Антипаразитарный»', size:'200 г, неперемолотый', price:1000, image:'catalog-pouches', herbs:'Название из прайс-листа. Состав уточните у Евгении.'},
+  {id:'special-blend-ground-50', category:2, name:'Сбор «Антипаразитарный»', size:'50 г, перемолотый', price:260, image:'catalog-pouches', herbs:'Название из прайс-листа. Состав уточните у Евгении.'},
+  {id:'special-blend-ground-200', category:2, name:'Сбор «Антипаразитарный»', size:'200 г, перемолотый', price:1400, image:'catalog-pouches', herbs:'Название из прайс-листа. Состав уточните у Евгении.'},
+  {id:'roots-whole', category:3, name:'Корни', size:'50 г, неперемолотые', price:350, image:'catalog-roots', herbs:'Лопух, алтей, одуванчик, кровохлёбка и другие на выбор.'},
+  {id:'roots-ground', category:3, name:'Корни', size:'50 г, перемолотые', price:400, image:'catalog-roots', herbs:'Лопух, алтей, одуванчик, кровохлёбка и другие на выбор.'},
+  {id:'bark-whole', category:3, name:'Кора и чага', size:'50 г, неперемолотые', price:350, image:'catalog-bark', herbs:'Кора осины, кора дуба или чага.'},
+  {id:'bark-ground', category:3, name:'Кора и чага', size:'50 г, перемолотые', price:400, image:'catalog-bark', herbs:'Кора осины, кора дуба или чага.'},
+  {id:'tinctures', category:4, name:'Настойки', size:'500 мл', price:1500, image:'catalog-tincture', herbs:'Сирень, каштан, зелёные шишки сосны. Другие варианты уточните у Евгении.'},
+  {id:'greens-100', category:4, name:'Витаминно-пряная смесь', size:'100 г', price:700, image:'catalog-greens', herbs:'Порошок из дикоросов, брокколи и пряных трав.'},
+  {id:'greens-200', category:4, name:'Витаминно-пряная смесь', size:'200 г', price:1400, image:'catalog-greens', herbs:'Порошок из дикоросов, брокколи и пряных трав.'},
+  {id:'hydrolates', category:4, name:'Гидролаты', size:'100 мл', price:500, image:'catalog-hydrolat', herbs:'Какое растение использовано, уточните у Евгении.'}
 ];
-const categories = ['Все сборы','Сон и нервы','Иммунитет','Женское здоровье','Очищение'];
+const categories = ['Вся лавка','Монотравы и ягоды','Чаи и сборы','Корни, кора и чага','Другая продукция'];
+// Демонстрационное расписание.
 const tours = [
   ['2027-06-19','19 июня','Первая тропа','Учимся узнавать луговые травы, обедаем в поле и составляем первый купаж.',2900],
   ['2027-07-17','17 июля','Время цветения','Знакомимся с мелиссой и душицей, обедаем на лугу и завариваем травы разными способами.',3200],
@@ -87,15 +101,15 @@ modal.addEventListener('close', () => lastFocus?.focus());
 function showProducts(category = 0) {
   $('#filters').innerHTML = categories.map((name, index) => `<button data-filter="${index}" aria-pressed="${category === index}">${name}</button>`).join('');
   $('#products').innerHTML = products.filter(item => !category || item.category === category).map(item => `
-    <article class="product"><div class="product-image"><img src="assets/${item.image}.jpg" alt="Иллюстрация травяного сбора" loading="lazy"></div>
-    <div class="product-copy"><h3>${item.name}</h3><p>${item.herbs}</p>
-    <details><summary>Паспорт сбора</summary><dl><dt>Где собрано</dt><dd>${item.place}</dd><dt>Время сбора</dt><dd>${item.time}</dd><dt>Сушка</dt><dd>${item.dry}</dd></dl></details>
-    <div class="price-row"><strong>${price(item.price)}</strong><button class="button small" data-add="${item.id}" aria-label="В корзину: ${item.name}">В корзину</button></div></div></article>`).join('');
+    <article class="product"><div class="product-image"><img src="assets/${item.image}.jpg" alt="Иллюстрация: ${item.name}" loading="lazy"></div>
+    <div class="product-copy"><h3>${item.name}</h3><p class="product-size">${item.size}</p><p>${item.herbs}</p>
+    
+    <div class="price-row"><strong>${price(item.price)}</strong><button class="button small" data-add="${item.id}" aria-label="В корзину: ${item.name}, ${item.size}">В корзину</button></div></div></article>`).join('');
 }
 function showCart(refresh = false) {
   const items = products.filter(item => cart[item.id]);
   const total = items.reduce((sum, item) => sum + item.price * cart[item.id], 0);
-  const lines = items.map(item => `<div class="cart-line" data-line="${item.id}"><div><h3>${item.name}</h3><p data-line-price>${price(item.price * cart[item.id])}</p></div>
+  const lines = items.map(item => `<div class="cart-line" data-line="${item.id}"><div><h3>${item.name}</h3><p>${item.size}</p><p data-line-price>${price(item.price * cart[item.id])}</p></div>
      <div class="quantity"><button data-change="-1" data-id="${item.id}" aria-label="Уменьшить количество: ${item.name}">−</button><span data-quantity>${cart[item.id]}</span><button data-change="1" data-id="${item.id}" aria-label="Увеличить количество: ${item.name}">+</button></div></div>`).join('');
   if (refresh && items.length) {
     modalBody.querySelectorAll('[data-line]').forEach(line => {
@@ -116,7 +130,7 @@ function showCart(refresh = false) {
   show('Корзина', items.length ? `${lines}<p class="total" aria-live="polite">Итого за сборы ${price(total)}</p>
     <div class="dialog-form">
       <label>Сообщение для Евгении:<textarea id="order-draft" rows="7" readonly></textarea></label>
-      <p>Кнопка откроет личный чат с Евгенией и подставит этот текст. В Telegram нажмите «Отправить». Цены в лавке демонстрационные.</p>
+      <p>Кнопка откроет личный чат с Евгенией и подставит этот текст. В Telegram нажмите «Отправить». Евгения подтвердит наличие и итоговую стоимость.</p>
       <a id="order-telegram" class="button primary" href="${evgeniyaTelegram}" target="_blank" rel="noopener noreferrer">Отправить заказ в Telegram</a>
     </div>` : '<p>В корзине пока пусто.</p><p><a class="text-link" href="#shop" data-dismiss>Перейти в лавку</a></p>', true);
   if (items.length) updateOrderDraft(items);
@@ -125,7 +139,7 @@ function showCart(refresh = false) {
 
 // Корзина готовит черновик, который покупатель отправляет сам.
 function updateOrderDraft(items) {
-  const lines = items.map(item => `• ${item.name} – ${cart[item.id]} шт.`);
+  const lines = items.map(item => `• ${item.name} (${item.size}) – ${cart[item.id]} шт.`);
   const message = [
     'Евгения, здравствуйте! Хочу заказать сборы из лавки «Русское поле».',
     '',
@@ -150,10 +164,12 @@ function showQuiz() {
     show('Личная консультация', '<p>Начните с разговора о том, какие травы и вкусы Вам подходят.</p><div class="quiz-options"><button data-consult>Открыть форму консультации</button></div><button class="text-link" data-back>Предыдущий вопрос</button>');
     return;
   }
-  const matched = products[taste];
-  const occasion = goal === 0 || evening === 0 || pause === 0 ? products[0] : products[goal === 2 ? 2 : 1];
+  const tasteOptions = ["fireweed", "rosehips", "flowering-herbs", "flowering-herbs"];
+  const matched = products.find(item => item.id === tasteOptions[taste]);
+  const occasionId = goal === 2 ? "flowering-herbs" : goal === 0 || evening === 0 || pause === 0 ? "fireweed" : "rosehips";
+  const occasion = products.find(item => item.id === occasionId);
   const recommendations = [...new Set([matched, occasion])];
-  show('Купажи для Вашего чаепития', `<p>Подобраны по вкусу и случаю.</p>${recommendations.map(item => `<div class="cart-line"><div><h3>${item.name}</h3><p>${item.taste} вкус · ${price(item.price)}</p></div><button class="button small" data-add="${item.id}">В корзину</button></div>`).join('')}<div class="quiz-options"><button data-cart>Открыть корзину</button><button data-consult>Обсудить подбор с Евгенией</button></div>`);
+  show('Купажи для Вашего чаепития', `<p>Подобраны по вкусу и случаю.</p>${recommendations.map(item => `<div class="cart-line"><div><h3>${item.name}</h3><p>${item.size} · ${price(item.price)}</p></div><button class="button small" data-add="${item.id}">В корзину</button></div>`).join('')}<div class="quiz-options"><button data-cart>Открыть корзину</button><button data-consult>Обсудить подбор с Евгенией</button></div>`);
 }
 function enquiry(tour) {
   const booking = Number.isInteger(tour);

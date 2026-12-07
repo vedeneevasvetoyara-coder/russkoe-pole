@@ -320,3 +320,6 @@ dialog.drawer{max-height:100dvh;height:100dvh;margin:0 0 0 auto;width:470px;max-
   .hero-herbs{max-width:1600px;margin-inline:auto}
   .hero-herbs .hero-grid{min-height:950px}
 }
+
+/* Фасовка под названием помогает различать варианты одного товара. */
+.product-copy .product-size{color:#505c32;font-weight:800;margin-bottom:7px}
