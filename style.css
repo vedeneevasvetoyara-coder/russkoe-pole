@@ -314,3 +314,9 @@ dialog.drawer{max-height:100dvh;height:100dvh;margin:0 0 0 auto;width:470px;max-
 .quiz-start:hover{background:#f0cb89}
 .quiz-start:focus-visible{outline-color:#fff5e4}
 @media(max-width:640px){.quiz-sprig{right:0;bottom:-44px;width:117px;height:194px}}
+
+/* На сверхшироком экране фото сохраняет кадрирование обычной версии. */
+@media(min-width:1601px){
+  .hero-herbs{max-width:1600px;margin-inline:auto}
+  .hero-herbs .hero-grid{min-height:950px}
+}
